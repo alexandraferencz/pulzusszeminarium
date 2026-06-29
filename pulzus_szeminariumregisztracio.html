@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULZUS 2026 – Szeminárium regisztráció</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:    #555b6f;
+      --teal:    #89b0ae;
+      --mint:    #bee3db;
+      --light:   #faf9f9;
+      --peach:   #fed7ba;
+    }
+
+    body {
+      background-color: var(--light);
+      font-family: 'Manrope', sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* Logo / header */
+    .logo-area {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .waveform span {
+      display: block;
+      width: 4px;
+      border-radius: 4px;
+      background-color: var(--mint);
+    }
+
+    .waveform span:nth-child(1)  { height: 12px; }
+    .waveform span:nth-child(2)  { height: 22px; }
+    .waveform span:nth-child(3)  { height: 34px; }
+    .waveform span:nth-child(4)  { height: 46px; }
+    .waveform span:nth-child(5)  { height: 58px; }
+    .waveform span:nth-child(6)  { height: 50px; }
+    .waveform span:nth-child(7)  { height: 66px; }
+    .waveform span:nth-child(8)  { height: 54px; }
+    .waveform span:nth-child(9)  { height: 42px; }
+    .waveform span:nth-child(10) { height: 58px; }
+    .waveform span:nth-child(11) { height: 70px; }
+    .waveform span:nth-child(12) { height: 60px; }
+    .waveform span:nth-child(13) { height: 48px; }
+    .waveform span:nth-child(14) { height: 36px; }
+    .waveform span:nth-child(15) { height: 24px; }
+    .waveform span:nth-child(16) { height: 14px; }
+    .waveform span:nth-child(17) { height: 8px; }
+
+    .logo-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.12em;
+      color: var(--dark);
+    }
+
+    .logo-title span {
+      color: var(--teal);
+    }
+
+    .logo-sub {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 44px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 4px 32px rgba(85,91,111,0.09);
+    }
+
+    .card-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--dark);
+      margin-bottom: 28px;
+      line-height: 1.4;
+    }
+
+    /* Form */
+    .field {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--mint);
+      border-radius: 12px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      color: var(--dark);
+      background: var(--light);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--teal);
+    }
+
+    /* Radio options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--mint);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--light);
+    }
+
+    .option:hover {
+      border-color: var(--teal);
+    }
+
+    .option input[type="radio"] {
+      display: none;
+    }
+
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+
+    .radio-dot::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .option.selected {
+      border-color: var(--teal);
+      background: #f0f8f7;
+    }
+
+    .option.selected .radio-dot::after {
+      opacity: 1;
+    }
+
+    .option-label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--teal);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: var(--dark); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { background: var(--mint); cursor: not-allowed; }
+
+    /* Messages */
+    .msg {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .msg.success {
+      background: #e6f7f4;
+      color: #3a8c80;
+      border: 1.5px solid var(--mint);
+    }
+
+    .msg.error {
+      background: #fff3ef;
+      color: #c0613a;
+      border: 1.5px solid var(--peach);
+    }
+
+    .msg.duplicate {
+      background: #fff8f2;
+      color: #b07040;
+      border: 1.5px solid var(--peach);
+    }
+
+    /* Success screen */
+    .success-screen {
+      display: none;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--mint);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: white;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .success-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .success-text {
+      color: var(--teal);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .success-seminar {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--mint);
+      color: var(--dark);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 520px) {
+      .card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo-area">
+    <div class="waveform">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+    <div class="logo-title">PULZUS <span>2026</span></div>
+    <div class="logo-sub">Szeminárium regisztráció</div>
+  </div>
+
+  <div class="card">
+
+    <!-- Form -->
+    <div id="form-area">
+      <div class="card-title">Regisztrálj a szemináriumi helyed biztosításához!</div>
+
+      <div class="field">
+        <label for="name">Neved</label>
+        <input type="text" id="name" placeholder="Pl. Kiss Anna" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label>Melyik szemináriumon szeretnél részt venni?</label>
+        <div class="options">
+          <div class="option" onclick="selectOption(this, 'Prófétai gyakorlat')">
+            <input type="radio" name="seminar" value="Prófétai gyakorlat" />
+            <div class="radio-dot"></div>
+            <span class="option-label">Prófétai gyakorlat</span>
+          </div>
+          <div class="option" onclick="selectOption(this, 'Prófétai Ifi')">
+            <input type="radio" name="seminar" value="Prófétai Ifi" />
+            <div class="radio-dot"></div>
+            <span class="option-label">Prófétai Ifi</span>
+          </div>
+          <div class="option" onclick="selectOption(this, 'Egyiken sem')">
+            <input type="radio" name="seminar" value="Egyiken sem" />
+            <div class="radio-dot"></div>
+            <span class="option-label">Egyiken sem</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="submit-btn" onclick="submitForm()">Regisztráció elküldése</button>
+
+      <div class="msg success" id="msg-success">✓ Sikeresen regisztráltál!</div>
+      <div class="msg duplicate" id="msg-duplicate">⚠ Ez a név már regisztrált. Ha hibát gyanítasz, keress minket személyesen!</div>
+      <div class="msg error" id="msg-error">Hiba történt. Kérjük, próbáld újra!</div>
+    </div>
+
+    <!-- Success screen -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="success-title">Regisztráció kész!</div>
+      <div class="success-text">
+        Örülünk, hogy ott leszel!<br/>Helyed biztosítva a szemináriumon:
+      </div>
+      <div class="success-seminar" id="confirmed-seminar"></div>
+      <button class="btn" style="margin-top: 24px; background: var(--light); color: var(--teal); border: 2px solid var(--mint);" onclick="resetForm()">+ Új regisztráció</button>
+    </div>
+
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGhWNkgtUkjx9F7SYm6NDc_1QvMbmzQ7LiBWdxjW0wFAGP6Sa6V7dckKXm1riwmCtG/exec";
+
+    let selectedSeminar = "";
+
+    function selectOption(el, value) {
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input[type="radio"]').checked = true;
+      selectedSeminar = value;
+    }
+
+    function hideMessages() {
+      ['msg-success','msg-duplicate','msg-error'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+      });
+    }
+
+    async function submitForm() {
+      hideMessages();
+
+      const nameInput = document.getElementById('name');
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        nameInput.focus();
+        nameInput.style.borderColor = '#fed7ba';
+        setTimeout(() => nameInput.style.borderColor = '', 1500);
+        return;
+      }
+
+      if (!selectedSeminar) {
+        document.querySelector('.options').style.outline = '2px solid #fed7ba';
+        setTimeout(() => document.querySelector('.options').style.outline = '', 1500);
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Küldés...';
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ name, seminar: selectedSeminar }),
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById('confirmed-seminar').textContent = selectedSeminar;
+          document.getElementById('form-area').style.display = 'none';
+          document.getElementById('success-screen').style.display = 'block';
+        } else if (result.duplicate) {
+          document.getElementById('msg-duplicate').style.display = 'block';
+          btn.disabled = false;
+          btn.innerHTML = 'Regisztráció elküldése';
+        } else {
+          document.getElementById('msg-error').style.display = 'block';
+          btn.disabled = false;
+          btn.innerHTML = 'Regisztráció elküldése';
+        }
+      } catch (err) {
+        document.getElementById('msg-error').style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = 'Regisztráció elküldése';
+      }
+    }
+
+    // Enter key support
+    document.getElementById('name').addEventListener('keydown', e => {
+      if (e.key === 'Enter') submitForm();
+    });
+
+    function resetForm() {
+      document.getElementById('name').value = '';
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      selectedSeminar = '';
+      hideMessages();
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = false;
+      btn.innerHTML = 'Regisztráció elküldése';
+      document.getElementById('success-screen').style.display = 'none';
+      document.getElementById('form-area').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
